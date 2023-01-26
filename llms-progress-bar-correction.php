@@ -7,7 +7,6 @@ Author URI: https://jjosemortellaro.com
 Domain Path: /languages/
 Text Domain: progress-bar-correction-for-lifterlms
 Version: 0.0.2
-Requires Plugins: lifterlms
 */
 /*  This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -20,7 +19,7 @@ GNU General Public License for more details.
 */
 defined( 'ABSPATH' ) || exit; // Exit if accessed directly
 
-add_action( 'wp_footer',function(){
+add_action( 'shutdown',function(){
   if( class_exists( 'LifterLMS' ) && !isset( $_REQUEST['enrolled_in'] ) ) {
 ?>
   <script id="llms-correct-progress-bar">
